@@ -6,10 +6,10 @@
   <title>Ini Playlist Kita</title>
   <style>
     html, body {
-      margin: ;
+      margin: 0;
       padding: 0;
       height: 100%;
-      font-family: 'Times New Roman', times-serif;
+      font-family: 'Times New Roman', Times, serif;
       background-color: #333446;
     }
 
@@ -17,24 +17,23 @@
       display: flex;
       justify-content: center;
       align-items: center;
-    }
-
-    .container {
-      text-align: center;
+      padding: 10px;
     }
 
     h1 {
-      color: #333;
-      margin-bottom: 20px;
+      color: #ffffff;
+      margin-bottom: 10px;
+      font-size: 6vw;
     }
 
     .border-box {
       background-image: url('bb.jpg');
-      background-size: contain;
+      background-size: cover;
       background-repeat: no-repeat;
       background-position: center;
-      width: 1000px;
-      height: 1000px;
+      width: 100%;
+      max-width: 500px;
+      aspect-ratio: 1 / 1;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -42,18 +41,50 @@
       text-align: center;
       padding: 20px;
       box-sizing: border-box;
+      border-radius: 15px;
     }
 
-.playlist-image {
-  width: 280px;
-  height: auto;
-  margin: 4px 0;
-  cursor: pointer;
-  transition: transform 0.2s;
-}
+    p {
+      font-style: italic;
+      margin-top: 10px;
+      color: #ccc;
+      font-size: 4.5vw;
+    }
+
+    .playlist-image {
+      width: 80%;
+      max-width: 280px;
+      height: auto;
+      margin: 8px 0;
+      cursor: pointer;
+      transition: transform 0.2s;
+      border-radius: 8px;
+    }
 
     .playlist-image:hover {
       transform: scale(1.05);
+    }
+
+    .footer {
+      margin-top: 20px;
+      font-size: 4vw;
+      color: #ccc;
+    }
+
+    .footer a {
+      color: #ffd700;
+      text-decoration: none;
+    }
+
+    /* Media query untuk layar kecil */
+    @media (max-width: 400px) {
+      h1 {
+        font-size: 7vw;
+      }
+
+      p, .footer {
+        font-size: 5vw;
+      }
     }
   </style>
 </head>
@@ -62,24 +93,19 @@
   <div class="border-box">
     <h1>Ini Playlist Kita</h1>
 
+    <p>Dengarkan kumpulan lagu pilihan yang selalu menemani hari-harimu!</p>
 
-  <p style="font-style: italic; margin-top: 10px; color: #555; font-size: 25px; ">
-    Dengarkan kumpulan lagu pilihan yang selalu menemani hari-harimu!
-  </p>
+    <img src="ll2.png" alt="Playlist 1" class="playlist-image"
+         onclick="window.open('https://open.spotify.com/playlist/06vyBzPaWtbo10daocXjVG?si=G9HP15CRRTCKBK_YJX_RxA&pi=QPYTKSmeS0GcZ')" />
 
-  <img src="ll2.png" alt="Playlist 1" class="playlist-image" onclick="window.open('https://open.spotify.com/playlist/06vyBzPaWtbo10daocXjVG?si=G9HP15CRRTCKBK_YJX_RxA&pi=QPYTKSmeS0GcZ')" />
-  <br />
-  <img src="ll1.png" alt="Playlist 2" class="playlist-image" onclick="window.open('https://open.spotify.com/playlist/2hmLDliFT9mW84XHxRUzwx?si=BWuSgvUlS2OcYqrWW5ztFQ')" />
+    <img src="ll1.png" alt="Playlist 2" class="playlist-image"
+         onclick="window.open('https://open.spotify.com/playlist/2hmLDliFT9mW84XHxRUzwx?si=BWuSgvUlS2OcYqrWW5ztFQ')" />
 
-
-
-  <div style="margin-top: 20px; font-size: 18px;">
-    Follow gwe: 
-    <a href="https://instagram.com/varelhr" target="_blank">📸 Instagram</a> 
-
+    <div class="footer">
+      Follow gwe: 
+      <a href="https://instagram.com/varelhr" target="_blank">📸 Instagram</a>
+    </div>
   </div>
-</div>
 
 </body>
 </html>
-
