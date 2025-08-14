@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ini Playlist Kita</title>
   <style>
+    /* Reset dasar */
     html, body {
       margin: 0;
       padding: 0;
-      height: 100%;
       font-family: 'Times New Roman', Times, serif;
       background-color: #333446;
     }
@@ -17,48 +17,61 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 10px;
-    }
-
-    h1 {
-      color: #ffffff;
-      margin-bottom: 10px;
-      font-size: 6vw;
+      min-height: 100vh;
+      padding: 20px;
     }
 
     .border-box {
-      background-image: url('bb.jpg');
-      background-size: cover;
-      background-repeat: no-repeat;
-      background-position: center;
+      position: relative;
       width: 100%;
       max-width: 500px;
-      aspect-ratio: 1 / 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
+      border-radius: 15px;
+      background-image: url('bb.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      overflow: hidden;
       padding: 20px;
       box-sizing: border-box;
-      border-radius: 15px;
+    }
+
+    /* Overlay agar teks tetap terbaca */
+    .border-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 0;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      color: white;
+    }
+
+    h1 {
+      margin: 0 0 10px 0;
+      font-size: 6vw;
     }
 
     p {
       font-style: italic;
-      margin-top: 10px;
-      color: #ccc;
+      color: #ddd;
       font-size: 4.5vw;
+      margin-bottom: 20px;
     }
 
     .playlist-image {
       width: 80%;
-      max-width: 280px;
+      max-width: 300px;
       height: auto;
-      margin: 8px 0;
+      margin: 10px 0;
       cursor: pointer;
+      border-radius: 10px;
       transition: transform 0.2s;
-      border-radius: 8px;
     }
 
     .playlist-image:hover {
@@ -68,7 +81,6 @@
     .footer {
       margin-top: 20px;
       font-size: 4vw;
-      color: #ccc;
     }
 
     .footer a {
@@ -76,14 +88,18 @@
       text-decoration: none;
     }
 
-    /* Media query untuk layar kecil */
-    @media (max-width: 400px) {
+    /* Responsive font sizes for larger screens */
+    @media (min-width: 768px) {
       h1 {
-        font-size: 7vw;
+        font-size: 32px;
       }
 
-      p, .footer {
-        font-size: 5vw;
+      p {
+        font-size: 18px;
+      }
+
+      .footer {
+        font-size: 16px;
       }
     }
   </style>
@@ -91,19 +107,21 @@
 <body>
 
   <div class="border-box">
-    <h1>Ini Playlist Kita</h1>
+    <div class="content">
+      <h1>Ini Playlist Kita</h1>
 
-    <p>Dengarkan kumpulan lagu pilihan yang selalu menemani hari-harimu!</p>
+      <p>Dengarkan kumpulan lagu pilihan yang selalu menemani hari-harimu!</p>
 
-    <img src="ll2.png" alt="Playlist 1" class="playlist-image"
-         onclick="window.open('https://open.spotify.com/playlist/06vyBzPaWtbo10daocXjVG?si=G9HP15CRRTCKBK_YJX_RxA&pi=QPYTKSmeS0GcZ')" />
+      <img src="ll2.png" alt="Playlist 1" class="playlist-image"
+        onclick="window.open('https://open.spotify.com/playlist/06vyBzPaWtbo10daocXjVG?si=G9HP15CRRTCKBK_YJX_RxA&pi=QPYTKSmeS0GcZ')" />
 
-    <img src="ll1.png" alt="Playlist 2" class="playlist-image"
-         onclick="window.open('https://open.spotify.com/playlist/2hmLDliFT9mW84XHxRUzwx?si=BWuSgvUlS2OcYqrWW5ztFQ')" />
+      <img src="ll1.png" alt="Playlist 2" class="playlist-image"
+        onclick="window.open('https://open.spotify.com/playlist/2hmLDliFT9mW84XHxRUzwx?si=BWuSgvUlS2OcYqrWW5ztFQ')" />
 
-    <div class="footer">
-      Follow gwe: 
-      <a href="https://instagram.com/varelhr" target="_blank">📸 Instagram</a>
+      <div class="footer">
+        Follow gwe: 
+        <a href="https://instagram.com/varelhr" target="_blank">📸 Instagram</a>
+      </div>
     </div>
   </div>
 
